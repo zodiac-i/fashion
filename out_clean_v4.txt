@@ -1,0 +1,2732 @@
+local Players, UserInputService, RunService, TweenService, LocalPlayer, Mouse, Camera, Cfg, makeTab, addSection, addToggle, addSlider, addButton, addKeybind, addDropdown, addMultiSelect, addPartPicker, addPlayerRow, r11, r12
+local r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32, r33, r34
+local r35, r36, r37, r38, r39, r40, r41, r42, r43, r44, r45, r46, r47, r48, r49, r50, r51, r52, r53, r54
+local r55, r56, r57, r58, r59, r60, r61, r62, r63, r64, r65, r66, r72, mainTab, mainLeft, mainRight, moveTab, moveLeft, moveRight, wlTab
+local wlLeft, wlRight, setTab, setLeft, setRight, r90, r91, r92, r93, r94, r95, r96, r97, r98, r99, r100, r101, r102, r103, r104
+local r105, r106, r107, r108, r109, r110, r111, r112
+Players = game:GetService("Players")
+UserInputService = game:GetService("UserInputService")
+RunService = game:GetService("RunService")
+TweenService = game:GetService("TweenService")
+LocalPlayer = Players.LocalPlayer
+Mouse = LocalPlayer:GetMouse()
+Camera = workspace.CurrentCamera
+Cfg = {}
+Cfg.Enabled = false
+Cfg.WallCheck = true
+Cfg.KOCheck = true
+Cfg.KnifeCheck = true
+Cfg.ForceFieldCheck = true
+Cfg.MaxDistance = 500
+Cfg.TriggerDelay = 0.001
+Cfg.Precision = 50
+Cfg.WalkSpeedEnabled = false
+Cfg.WalkSpeedValue = 16
+Cfg.TriggerKey = Enum.UserInputType.MouseButton2
+Cfg.WalkSpeedKey = Enum.KeyCode.LeftShift
+Cfg.MenuKey = Enum.KeyCode.Insert
+Cfg.BlurEnabled = true
+Cfg.ParticlesEnabled = true
+Cfg.UIOpacity = 1
+Cfg.ShowWatermark = true
+Cfg.ShowKeybinds = true
+Cfg.TriggerMode = "hold"
+Cfg.WalkSpeedMode = "hold"
+Cfg.MagneticEnabled = false
+Cfg.FOVRadius = 100
+Cfg.ShowFOV = true
+Cfg.ToolCheckEnabled = false
+Cfg.AllowedWeapons = {Revolver = false, DoubleBarrel = false, Tactical = false}
+Cfg.ShootOnlyPartEnabled = false
+Cfg.TargetPart = "Head"
+r11 = {}
+r12 = false
+r15 = Instance.new("ScreenGui")
+r15.Name = "LoadingScreen"
+r15.ResetOnSpawn = false
+r15.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+r15.IgnoreGuiInset = true
+r15.Parent = game.CoreGui
+r16 = Instance.new("Frame")
+r16.Size = UDim2.new(1, 0, 1, 36)
+r16.Position = UDim2.new(0, 0, 0, -36)
+r16.BackgroundColor3 = Color3.fromRGB(10, 10, 15)
+r16.BorderSizePixel = 0
+r16.Parent = r15
+r17 = Instance.new("UIGradient")
+r20 = ColorSequenceKeypoint.new(0, Color3.fromRGB(20, 20, 30))
+r21 = ColorSequenceKeypoint.new(0.5, Color3.fromRGB(10, 10, 20))
+r27 = 15
+r17.Color = ColorSequence.new({
+    r20,
+    r21,
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(5, 5, r27))
+})
+r17.Rotation = 45
+r17.Parent = r16
+r18 = Instance.new("ImageLabel")
+r18.Size = UDim2.new(0, 180, 0, 180)
+r18.Position = UDim2.new(0.5, -90, 0.5, -140)
+r18.BackgroundTransparency = 1
+r18.Image = "rbxassetid://125723458871844"
+r18.ImageTransparency = 1
+r18.Parent = r16
+r19 = Instance.new("TextLabel")
+r19.Size = UDim2.new(0, 500, 0, 50)
+r19.Position = UDim2.new(0.5, -250, 0.5, 70)
+r19.BackgroundTransparency = 1
+r19.Text = "INITIALIZING TRIGGER BOT"
+r19.TextColor3 = Color3.fromRGB(255, 255, 255)
+r19.TextSize = 28
+r19.Font = Enum.Font.GothamBold
+r19.TextTransparency = 1
+r19.Parent = r16
+r20 = Instance.new("TextLabel")
+r20.Size = UDim2.new(0, 400, 0, 30)
+r20.Position = UDim2.new(0.5, -200, 0.5, 110)
+r20.BackgroundTransparency = 1
+r20.Text = "Loading components..."
+r20.TextColor3 = Color3.fromRGB(150, 150, 150)
+r20.TextSize = 16
+r20.Font = Enum.Font.Gotham
+r20.TextTransparency = 1
+r20.Parent = r16
+r21 = Instance.new("Frame")
+r21.Size = UDim2.new(0, 450, 0, 8)
+r21.Position = UDim2.new(0.5, -225, 0.5, 155)
+r21.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+r21.BorderSizePixel = 0
+r21.BackgroundTransparency = 1
+r21.Parent = r16
+r22 = Instance.new("UICorner")
+r22.CornerRadius = UDim.new(1, 0)
+r22.Parent = r21
+r23 = Instance.new("Frame")
+r23.Size = UDim2.new(0, 0, 1, 0)
+r23.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+r23.BorderSizePixel = 0
+r23.Parent = r21
+r24 = Instance.new("UICorner")
+r24.CornerRadius = UDim.new(1, 0)
+r24.Parent = r23
+r25 = Instance.new("TextLabel")
+r25.Size = UDim2.new(0, 100, 0, 30)
+r30 = 175
+r25.Position = UDim2.new(0.5, -50, 0.5, r30)
+r25.BackgroundTransparency = 1
+r25.Text = "0%"
+r29 = 255
+r25.TextColor3 = Color3.fromRGB(255, 255, r29)
+r25.TextSize = 18
+r25.Font = Enum.Font.GothamBold
+r25.TextTransparency = 1
+r25.Parent = r16
+for r29 = 0, 1 + 0, 0.05 + 0 do
+    r30 = 1 - r29
+    r18.ImageTransparency = r30
+    r30 = 1 - r29
+    r19.TextTransparency = r30
+    r30 = 1 - r29
+    r20.TextTransparency = r30
+    r30 = 1 - r29
+    r21.BackgroundTransparency = r30
+    r30 = 1 - r29
+    r25.TextTransparency = r30
+    r30 = task
+    r30 = r30.wait
+    r31 = 0.015
+    r30(r31)
+end
+r27 = {}
+r27.percent = 20
+r27.text = "Loading UI components..."
+r28 = {}
+r28.percent = 40
+r28.text = "Initializing services..."
+r29 = {}
+r29.percent = 60
+r29.text = "Setting up triggers..."
+r30 = {}
+r30.percent = 80
+r30.text = "Configuring settings..."
+r31 = {}
+r31.percent = 100
+r31.text = "Finalizing..."
+r26 = {
+    r27,
+    r28,
+    r29,
+    r30,
+    r31
+}
+r27 = ipairs
+r28 = r26
+r27, r28, r29 = r27(r28)
+while nil do
+    r28 = nil
+    r29 = nil
+    r30 = r29.text
+    r20.Text = r30
+    r30 = r23.TweenSize
+    r34 = Enum.EasingStyle.Quad
+    r30(r23, UDim2.new(r29.percent / 100, 0, 1, 0), Enum.EasingDirection.Out, r34, 0.3, true)
+    r30 = tonumber
+    r31 = r25.Text
+    r32 = r31
+    r31 = r31.match
+    r30 = r30(r31(r32, "%d+"))
+    if not r30 then
+        r30 = 0
+    end
+    r31 = r29.percent
+    for r33 = r30, r31 + 0, 1 + 0 do
+        r34 = r33 .. "%"
+        r25.Text = r34
+        r34 = task
+        r34 = r34.wait
+        r34(0.015)
+    end
+    r30 = task
+    r30 = r30.wait
+    r30(0.2)
+end
+r27 = task
+r27 = r27.wait
+r27(0.3)
+for r30 = 0, 1 + 0, 0.08 + 0 do
+    r16.BackgroundTransparency = r30
+    r31 = NumberSequence
+    r31 = r31.new
+    r31 = r31(r30)
+    r17.Transparency = r31
+    r18.ImageTransparency = r30
+    r19.TextTransparency = r30
+    r20.TextTransparency = r30
+    r21.BackgroundTransparency = r30
+    r23.BackgroundTransparency = r30
+    r25.TextTransparency = r30
+    r31 = task
+    r31 = r31.wait
+    r32 = 0.02
+    r31(r32)
+end
+r27 = r15.Destroy
+r27(r15)
+r27 = Instance.new("ScreenGui")
+r27.Name = "TriggerBotUI"
+r27.ResetOnSpawn = false
+r27.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+r28 = game
+r28 = r28.CoreGui
+r27.Parent = r28
+r28 = Instance.new("BlurEffect")
+r28.Size = 0
+r29 = game
+r29 = r29.Lighting
+r28.Parent = r29
+r29 = Instance.new("Frame")
+r29.Size = UDim2.new(1, 0, 1, 0)
+r30 = UDim2
+r30 = r30.new
+r34 = 0
+r30 = r30(0, 0, 0, r34)
+r29.Position = r30
+r29.BackgroundTransparency = 1
+r29.ZIndex = 0
+r29.Parent = r27
+for r33 = 1, 75 + 0, 1 + 0 do
+    r34 = Instance.new("Frame")
+    r37 = math
+    r37 = r37.random
+    r37 = r37(2, 5)
+    r39 = math
+    r39 = r39.random
+    r40 = 2
+    r41 = 5
+    r34.Size = UDim2.new(0, r37, 0, r39(r40, r41))
+    r36 = math.random()
+    r38 = math.random()
+    r39 = 0
+    r34.Position = UDim2.new(r36, 0, r38, r39)
+    r34.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    r34.BackgroundTransparency = math.random(40, 70) / 100
+    r34.BorderSizePixel = 0
+    r34.ZIndex = 0
+    r34.Parent = r29
+    r35 = Instance.new("UICorner")
+    r35.CornerRadius = UDim.new(1, 0)
+    r35.Parent = r34
+    r37 = function()
+        local obj, obj2
+        while task.wait(math.random(30, 50) / 10) do
+            if r34 then
+                obj = math.random()
+                obj2 = math.random()
+                TweenService:Create(r34, TweenInfo.new(math.random(40, 80) / 10, Enum.EasingStyle.Linear), {Position = UDim2.new(obj, 0, obj2, 0), BackgroundTransparency = math.random(40, 70) / 100}):Play()
+                continue
+            end
+            break
+        end
+        return
+    end
+    spawn(r37)
+end
+r30 = Drawing
+r30 = r30.new
+r30 = r30("Circle")
+r30.Thickness = 3
+r30.NumSides = 64
+r31 = Cfg.FOVRadius
+r30.Radius = r31
+r30.Filled = false
+r30.Transparency = 0.8
+r30.Color = Color3.new(1, 1, 1)
+r30.Visible = false
+r31 = Instance.new("Frame")
+r31.Size = UDim2.new(1, 0, 1, 0)
+r31.Position = UDim2.new(0, 0, 0, 0)
+r31.BackgroundTransparency = 1
+r31.ZIndex = 1000
+r31.Parent = r27
+r32 = Instance.new("Frame")
+r32.Size = UDim2.new(0, 900, 0, 700)
+r32.Position = UDim2.new(0.5, -450, 0.5, -350)
+r32.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
+r32.BorderSizePixel = 0
+r32.ClipsDescendants = true
+r32.BackgroundTransparency = 1
+r32.ZIndex = 1
+r32.Parent = r27
+r33 = Instance.new("UICorner")
+r33.CornerRadius = UDim.new(0, 16)
+r33.Parent = r32
+r34 = Instance.new("UIStroke")
+r34.Color = Color3.fromRGB(255, 255, 255)
+r34.Thickness = 2
+r34.Transparency = 0.7
+r34.Parent = r32
+r35 = Instance.new("UIGradient")
+r40 = Color3
+r40 = r40.fromRGB
+r38 = ColorSequenceKeypoint.new(0, r40(18, 18, 22))
+r39 = ColorSequenceKeypoint
+r39 = r39.new
+r41 = Color3
+r41 = r41.fromRGB
+r37 = {r38, r39(1, r41(15, 15, 18))}
+r35.Color = ColorSequence.new(r37)
+r35.Rotation = 45
+r35.Parent = r32
+r36 = Instance.new("ImageButton")
+r36.Size = UDim2.new(0, 20, 0, 20)
+r36.Position = UDim2.new(1, -20, 1, -20)
+r36.BackgroundTransparency = 1
+r36.Image = "rbxassetid://7734053426"
+r36.ImageColor3 = Color3.fromRGB(255, 255, 255)
+r36.ImageTransparency = 0.5
+r36.ZIndex = 10
+r36.Parent = r32
+r37 = Instance.new("Frame")
+r37.Size = UDim2.new(1, 0, 0, 60)
+r37.Position = UDim2.new(0, 0, 0, 0)
+r37.BackgroundColor3 = Color3.fromRGB(22, 22, 28)
+r37.BorderSizePixel = 0
+r37.BackgroundTransparency = 1
+r37.ZIndex = 2
+r37.Parent = r32
+r38 = Instance.new("UICorner")
+r38.CornerRadius = UDim.new(0, 16)
+r38.Parent = r37
+r39 = Instance.new("Frame")
+r39.Size = UDim2.new(1, 0, 0, 3)
+r39.Position = UDim2.new(0, 0, 1, -3)
+r39.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+r39.BorderSizePixel = 0
+r39.ZIndex = 2
+r39.Parent = r37
+r40 = Instance.new("TextLabel")
+r40.Size = UDim2.new(0, 300, 1, 0)
+r40.Position = UDim2.new(0, 25, 0, 0)
+r40.BackgroundTransparency = 1
+r40.Text = "Triggerbot | .gg/traced"
+r40.TextColor3 = Color3.fromRGB(255, 255, 255)
+r40.TextSize = 22
+r40.Font = Enum.Font.GothamBold
+r40.TextXAlignment = Enum.TextXAlignment.Left
+r40.TextTransparency = 1
+r40.ZIndex = 2
+r40.Parent = r37
+r41 = Instance.new("TextLabel")
+r41.Size = UDim2.new(0, 100, 0, 20)
+r41.Position = UDim2.new(0, 25, 0, 32)
+r41.BackgroundTransparency = 1
+r41.Text = "made by @kodaxxxxx"
+r41.TextColor3 = Color3.fromRGB(180, 180, 180)
+r41.TextSize = 11
+r41.Font = Enum.Font.Gotham
+r41.TextXAlignment = Enum.TextXAlignment.Left
+r41.TextTransparency = 1
+r41.ZIndex = 2
+r41.Parent = r37
+r42 = Instance.new("TextButton")
+r42.Size = UDim2.new(0, 45, 0, 45)
+r42.Position = UDim2.new(1, -55, 0, 7.5)
+r42.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+r42.Text = "X"
+r42.TextColor3 = Color3.fromRGB(255, 255, 255)
+r42.TextSize = 18
+r42.Font = Enum.Font.GothamBold
+r42.BorderSizePixel = 0
+r42.BackgroundTransparency = 1
+r42.TextTransparency = 1
+r42.ZIndex = 2
+r42.Parent = r37
+r43 = Instance.new("UICorner")
+r43.CornerRadius = UDim.new(0, 10)
+r43.Parent = r42
+r44 = Instance.new("Frame")
+r44.Size = UDim2.new(0, 200, 1, -75)
+r44.Position = UDim2.new(0, 15, 0, 70)
+r44.BackgroundTransparency = 1
+r44.BorderSizePixel = 0
+r44.ZIndex = 1
+r44.Parent = r32
+r45 = Instance.new("ImageLabel")
+r45.Size = UDim2.new(0, 170, 0, 170)
+r45.Position = UDim2.new(0.5, -85, 1, -185)
+r45.BackgroundTransparency = 1
+r45.Image = "rbxassetid://125723458871844"
+r45.ImageColor3 = Color3.fromRGB(255, 255, 255)
+r45.ImageTransparency = 0.3
+r45.ZIndex = 1
+r45.Parent = r44
+r46 = Instance.new("ScrollingFrame")
+r46.Size = UDim2.new(0, 660, 1, -75)
+r46.Position = UDim2.new(0, 225, 0, 70)
+r46.BackgroundTransparency = 1
+r46.BorderSizePixel = 0
+r46.ScrollBarThickness = 8
+r46.ScrollBarImageColor3 = Color3.fromRGB(255, 255, 255)
+r46.CanvasSize = UDim2.new(0, 0, 0, 0)
+r46.AutomaticCanvasSize = Enum.AutomaticSize.Y
+r46.ScrollBarImageTransparency = 1
+r46.ZIndex = 2
+r46.Parent = r32
+r47 = Instance.new("UIPadding")
+r47.PaddingLeft = UDim.new(0, 10)
+r47.PaddingRight = UDim.new(0, 10)
+r47.PaddingTop = UDim.new(0, 10)
+r47.PaddingBottom = UDim.new(0, 10)
+r47.Parent = r46
+r48 = Instance.new("Frame")
+r48.Size = UDim2.new(0, 250, 0, 40)
+r48.Position = UDim2.new(0, 15, 0, 15)
+r48.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
+r48.BorderSizePixel = 0
+r48.BackgroundTransparency = 1
+r48.ZIndex = 5
+r48.Visible = false
+r48.Parent = r27
+r49 = Instance.new("UICorner")
+r49.CornerRadius = UDim.new(0, 10)
+r49.Parent = r48
+r50 = Instance.new("UIStroke")
+r50.Color = Color3.fromRGB(255, 255, 255)
+r50.Thickness = 2
+r50.Transparency = 0.7
+r50.Parent = r48
+r51 = Instance.new("UIGradient")
+r52 = ColorSequence
+r52 = r52.new
+r54 = ColorSequenceKeypoint.new(0, Color3.fromRGB(18, 18, 22))
+r55 = ColorSequenceKeypoint
+r55 = r55.new
+r57 = Color3
+r57 = r57.fromRGB
+r53 = {r54, r55(1, r57(22, 22, 28))}
+r52 = r52(r53)
+r51.Color = r52
+r51.Rotation = 45
+r51.Parent = r48
+r52 = Instance.new("TextLabel")
+r52.Size = UDim2.new(1, -20, 1, 0)
+r52.Position = UDim2.new(0, 10, 0, 0)
+r52.BackgroundTransparency = 1
+r52.Text = "Trigger Bot | 60 fps | 0 ms"
+r52.TextColor3 = Color3.fromRGB(255, 255, 255)
+r52.TextSize = 13
+r52.Font = Enum.Font.GothamBold
+r52.TextXAlignment = Enum.TextXAlignment.Left
+r52.TextTransparency = 1
+r52.ZIndex = 5
+r52.Parent = r48
+r53 = Instance.new("Frame")
+r53.Size = UDim2.new(0, 220, 0, 120)
+r53.Position = UDim2.new(0, 15, 0, 65)
+r53.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
+r53.BorderSizePixel = 0
+r53.BackgroundTransparency = 1
+r53.ZIndex = 5
+r53.Visible = false
+r53.Parent = r27
+r54 = Instance.new("UICorner")
+r54.CornerRadius = UDim.new(0, 10)
+r54.Parent = r53
+r55 = Instance.new("UIStroke")
+r55.Color = Color3.fromRGB(255, 255, 255)
+r55.Thickness = 2
+r55.Transparency = 0.7
+r55.Parent = r53
+r56 = Instance.new("UIGradient")
+r57 = ColorSequence
+r57 = r57.new
+r59 = ColorSequenceKeypoint
+r59 = r59.new
+r61 = Color3
+r61 = r61.fromRGB
+r59 = r59(0, r61(18, 18, 22))
+r60 = ColorSequenceKeypoint
+r60 = r60.new
+r62 = Color3
+r62 = r62.fromRGB
+r58 = {r59, r60(1, r62(22, 22, 28))}
+r57 = r57(r58)
+r56.Color = r57
+r56.Rotation = 45
+r56.Parent = r53
+r57 = Instance.new("TextLabel")
+r57.Size = UDim2.new(1, -20, 0, 30)
+r57.Position = UDim2.new(0, 10, 0, 8)
+r57.BackgroundTransparency = 1
+r57.Text = "KEYBINDS"
+r57.TextColor3 = Color3.fromRGB(255, 255, 255)
+r57.TextSize = 14
+r57.Font = Enum.Font.GothamBold
+r57.TextXAlignment = Enum.TextXAlignment.Left
+r57.TextTransparency = 1
+r57.ZIndex = 5
+r57.Parent = r53
+r58 = Instance.new("Frame")
+r58.Size = UDim2.new(1, -20, 1, -45)
+r58.Position = UDim2.new(0, 10, 0, 38)
+r58.BackgroundTransparency = 1
+r58.ZIndex = 5
+r58.Parent = r53
+r59 = Instance.new("UIListLayout")
+r59.SortOrder = Enum.SortOrder.LayoutOrder
+r59.Padding = UDim.new(0, 6)
+r59.Parent = r58
+r60 = nil
+r61 = {}
+r62 = false
+r63 = nil
+r64 = nil
+r65 = Vector2.new(600, 400)
+r66 = Vector2.new(1400, 900)
+r36.InputBegan:Connect(function(r1)
+    if not (r1.UserInputType ~= Enum.UserInputType.MouseButton1) then
+        r62 = true
+        r63 = r1.Position
+        r64 = r32.AbsoluteSize
+    end
+    return
+end)
+UserInputService.InputEnded:Connect(function(a0)
+    if not (a0.UserInputType ~= Enum.UserInputType.MouseButton1) then
+        r62 = false
+    end
+    return
+end)
+UserInputService.InputChanged:Connect(function(r1)
+    local obj, obj2, obj3, obj4
+    if r62 and not (r1.UserInputType ~= Enum.UserInputType.MouseMovement) then
+        obj = r1.Position
+        obj2 = Vector2.new(obj.X - r63.X, obj.Y - r63.Y)
+        obj3 = math.clamp(r64.X + obj2.X, r65.X, r66.X)
+        obj4 = math.clamp(r64.Y + obj2.Y, r65.Y, r66.Y)
+        r32.Size = UDim2.new(0, obj3, 0, obj4)
+        r32.Position = UDim2.new(0.5, -obj3 / 2, 0.5, -obj4 / 2)
+        r46.Size = UDim2.new(0, obj3 - 240, 1, -75)
+        r44.Size = UDim2.new(0, 200, 1, -75)
+    end
+    return
+end)
+makeTab = function(tabName, iconId)
+    local button, corner, image, str, frame, corner2, frame2, frame3, layout, frame4, layout2
+    button = Instance.new("TextButton")
+    button.Size = UDim2.new(1, 0, 0, 50)
+    button.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    button.BorderSizePixel = 0
+    button.Text = ""
+    button.BackgroundTransparency = 1
+    button.ZIndex = 2
+    button.Parent = r44
+    corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = button
+    image = Instance.new("ImageLabel")
+    image.Size = UDim2.new(0, 24, 0, 24)
+    image.Position = UDim2.new(0, 15, 0.5, -12)
+    image.BackgroundTransparency = 1
+    str = "rbxassetid://" .. iconId
+    image.Image = str
+    image.ImageColor3 = Color3.fromRGB(150, 150, 150)
+    image.ZIndex = 2
+    image.Parent = button
+    str = Instance.new("TextLabel")
+    str.Size = UDim2.new(1, -55, 1, 0)
+    str.Position = UDim2.new(0, 50, 0, 0)
+    str.BackgroundTransparency = 1
+    str.Text = tabName
+    str.TextColor3 = Color3.fromRGB(150, 150, 150)
+    str.TextSize = 14
+    str.Font = Enum.Font.GothamBold
+    str.TextXAlignment = Enum.TextXAlignment.Left
+    str.TextTransparency = 1
+    str.ZIndex = 2
+    str.Parent = button
+    frame = Instance.new("Frame")
+    frame.Size = UDim2.new(0, 3, 0, 0)
+    frame.Position = UDim2.new(0, 0, 0.5, 0)
+    frame.AnchorPoint = Vector2.new(0, 0.5)
+    frame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    frame.BorderSizePixel = 0
+    frame.ZIndex = 2
+    frame.Parent = button
+    corner2 = Instance.new("UICorner")
+    corner2.CornerRadius = UDim.new(1, 0)
+    corner2.Parent = frame
+    frame2 = Instance.new("Frame")
+    frame2.Size = UDim2.new(1, 0, 1, 0)
+    frame2.BackgroundTransparency = 1
+    frame2.Visible = false
+    frame2.ZIndex = 2
+    frame2.Parent = r46
+    frame3 = Instance.new("Frame")
+    frame3.Size = UDim2.new(0.48, 0, 1, 0)
+    frame3.Position = UDim2.new(0, 0, 0, 0)
+    frame3.BackgroundTransparency = 1
+    frame3.ZIndex = 2
+    frame3.Parent = frame2
+    layout = Instance.new("UIListLayout")
+    layout.SortOrder = Enum.SortOrder.LayoutOrder
+    layout.Padding = UDim.new(0, 12)
+    layout.Parent = frame3
+    frame4 = Instance.new("Frame")
+    frame4.Size = UDim2.new(0.48, 0, 1, 0)
+    frame4.Position = UDim2.new(0.52, 0, 0, 0)
+    frame4.BackgroundTransparency = 1
+    frame4.ZIndex = 2
+    frame4.Parent = frame2
+    layout2 = Instance.new("UIListLayout")
+    layout2.SortOrder = Enum.SortOrder.LayoutOrder
+    layout2.Padding = UDim.new(0, 12)
+    layout2.Parent = frame4
+    button.MouseButton1Click:Connect(function()
+        local entry
+        while nil do
+            entry = nil
+            TweenService:Create(entry.button, TweenInfo.new(0.3, Enum.EasingStyle.Quad), {BackgroundTransparency = 1}):Play()
+            TweenService:Create(entry.label, TweenInfo.new(0.3, Enum.EasingStyle.Quad), {TextColor3 = Color3.fromRGB(150, 150, 150)}):Play()
+            TweenService:Create(entry.icon, TweenInfo.new(0.3, Enum.EasingStyle.Quad), {ImageColor3 = Color3.fromRGB(150, 150, 150)}):Play()
+            TweenService:Create(entry.accent, TweenInfo.new(0.3, Enum.EasingStyle.Quad), {Size = UDim2.new(0, 3, 0, 0)}):Play()
+            entry.content.Visible = false
+        end
+        TweenService:Create(button, TweenInfo.new(0.3, Enum.EasingStyle.Quad), {BackgroundTransparency = 0.7}):Play()
+        TweenService:Create(str, TweenInfo.new(0.3, Enum.EasingStyle.Quad), {TextColor3 = Color3.fromRGB(255, 255, 255)}):Play()
+        TweenService:Create(image, TweenInfo.new(0.3, Enum.EasingStyle.Quad), {ImageColor3 = Color3.fromRGB(255, 255, 255)}):Play()
+        TweenService:Create(frame, TweenInfo.new(0.3, Enum.EasingStyle.Quad), {Size = UDim2.new(0, 3, 0.7, 0)}):Play()
+        frame2 = true
+        r60 = tabName
+        return
+    end)
+    button.MouseEnter:Connect(function()
+        if r60 ~= tabName then
+            TweenService:Create(button, TweenInfo.new(0.2), {BackgroundTransparency = 0.85}):Play()
+        end
+        return
+    end)
+    button.MouseLeave:Connect(function()
+        if r60 ~= tabName then
+            TweenService:Create(button, TweenInfo.new(0.2), {BackgroundTransparency = 1}):Play()
+        end
+        return
+    end)
+    r61 = {button = button, content = frame2, leftColumn = frame3, rightColumn = frame4, label = str, accent = frame, icon = image}
+    return frame2, frame3, frame4
+end
+addSection = function(parent, text)
+    local frame, uICorner, stroke, label, button, corner, ratio, props, fn
+    frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, 0, 0, 40)
+    frame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    frame.BorderSizePixel = 0
+    frame.BackgroundTransparency = 0.5
+    frame.ZIndex = 2
+    frame.Parent = parent
+    uICorner = Instance.new("UICorner")
+    uICorner.CornerRadius = UDim.new(0, 10)
+    uICorner.Parent = frame
+    stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(255, 255, 255)
+    stroke.Thickness = 1
+    stroke.Transparency = 0.85
+    stroke.Parent = frame
+    label = Instance.new("TextLabel")
+    label.Size = UDim2.new(1, -50, 1, 0)
+    label.Position = UDim2.new(0, 15, 0, 0)
+    label.BackgroundTransparency = 1
+    label.Text = text
+    label.TextColor3 = Color3.fromRGB(255, 255, 255)
+    label.TextSize = 15
+    label.Font = Enum.Font.GothamBold
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.ZIndex = 2
+    label.Parent = frame
+    button = Instance.new("TextButton")
+    button.Size = UDim2.new(0, 30, 0, 30)
+    button.Position = UDim2.new(1, -35, 0.5, -15)
+    button.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+    button.BorderSizePixel = 0
+    button.Text = "\226\136\146"
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.TextSize = 18
+    button.Font = Enum.Font.GothamBold
+    button.ZIndex = 2
+    button.Parent = frame
+    corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 8)
+    corner.Parent = button
+    ratio = false
+    props = {}
+    fn = function()
+        local ratio, item, flag2, item2
+        props = {}
+        ratio = false
+        while nil do
+            item = nil
+            if ratio and (item ~= frame) then
+                if item:IsA("Frame") and item:FindFirstChild("UICorner") then
+                    flag2 = false
+                    while nil do
+                        item2 = nil
+                        if item2:IsA("TextButton") then
+                            if item2.Text ~= "\226\136\146" then
+                                if item2.Text == "+" then
+                                    flag2 = true
+                                    break
+                                end
+                                continue
+                            end
+                            flag2 = true
+                            break
+                        end
+                    end
+                    if flag2 then
+                        break
+                    end
+                end
+                table.insert(props, item)
+                continue
+            end
+            if not (item ~= frame) then
+                ratio = true
+                continue
+            end
+        end
+        return
+    end
+    button.MouseButton1Click:Connect(function()
+        local str
+        ratio = not ratio
+        str = ratio
+        if str then
+            str = "+"
+        end
+        if not str then
+            str = "\226\136\146"
+        end
+        button.Text = str
+        fn()
+        for _, item in ipairs(props) do
+            item.Visible = not ratio
+        end
+        return
+    end)
+    button.MouseEnter:Connect(function()
+        TweenService:Create(button, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(50, 50, 55)}):Play()
+        return
+    end)
+    button.MouseLeave:Connect(function()
+        TweenService:Create(button, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(35, 35, 40)}):Play()
+        return
+    end)
+    return frame
+end
+addToggle = function(parent, label, default, callback)
+    local frame, corner, label2, button, obj, n, obj2, image, obj3
+    frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, 0, 0, 40)
+    frame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    frame.BorderSizePixel = 0
+    frame.BackgroundTransparency = 0.5
+    frame.ZIndex = 2
+    frame.Parent = parent
+    corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = frame
+    label2 = Instance.new("TextLabel")
+    label2.Size = UDim2.new(1, -70, 1, 0)
+    label2.Position = UDim2.new(0, 15, 0, 0)
+    label2.BackgroundTransparency = 1
+    label2.Text = label
+    label2.TextColor3 = Color3.fromRGB(220, 220, 220)
+    label2.TextSize = 13
+    label2.Font = Enum.Font.GothamMedium
+    label2.TextXAlignment = Enum.TextXAlignment.Left
+    label2.ZIndex = 2
+    label2.Parent = frame
+    button = Instance.new("TextButton")
+    button.Size = UDim2.new(0, 48, 0, 24)
+    n = 1
+    button.Position = UDim2.new(n, -60, 0.5, -12)
+    obj = default
+    if obj then
+        obj = Color3.fromRGB(255, 255, 255)
+    end
+    if not obj then
+        n = 40
+        obj = Color3.fromRGB(n, 40, 45)
+    end
+    button.BackgroundColor3 = obj
+    button.BorderSizePixel = 0
+    button.Text = ""
+    button.ZIndex = 2
+    button.Parent = frame
+    obj = Instance.new("UICorner")
+    obj.CornerRadius = UDim.new(1, 0)
+    obj.Parent = button
+    n = Instance.new("Frame")
+    obj3 = 20
+    n.Size = UDim2.new(0, obj3, 0, 20)
+    obj2 = default
+    if obj2 then
+        obj2 = UDim2.new(1, -22, 0.5, -10)
+    end
+    if not obj2 then
+        obj2 = UDim2.new(0, 2, 0.5, -10)
+    end
+    n.Position = obj2
+    obj2 = default
+    if obj2 then
+        obj2 = Color3.fromRGB(0, 0, 0)
+    end
+    if not obj2 then
+        obj3 = 255
+        obj2 = Color3.fromRGB(255, obj3, 255)
+    end
+    n.BackgroundColor3 = obj2
+    n.BorderSizePixel = 0
+    n.ZIndex = 3
+    n.Parent = button
+    obj2 = Instance.new("UICorner")
+    obj2.CornerRadius = UDim.new(1, 0)
+    obj2.Parent = n
+    image = Instance.new("ImageLabel")
+    image.Size = UDim2.new(1, 6, 1, 6)
+    image.Position = UDim2.new(0.5, 0, 0.5, 0)
+    image.AnchorPoint = Vector2.new(0.5, 0.5)
+    image.BackgroundTransparency = 1
+    image.Image = "rbxassetid://1316045217"
+    image.ImageColor3 = Color3.fromRGB(0, 0, 0)
+    image.ImageTransparency = 0.8
+    image.ScaleType = Enum.ScaleType.Slice
+    obj3 = Rect
+    obj3 = obj3.new
+    obj3 = obj3(10, 10, 118, 118)
+    image.SliceCenter = obj3
+    image.ZIndex = 2
+    image.Parent = n
+    obj3 = default
+    button.MouseButton1Click:Connect(function()
+        local obj4, obj5, obj6, info, props, obj7
+        obj3 = not obj3
+        obj4 = TweenService
+        obj5 = obj4
+        obj4 = obj4.Create
+        obj6 = button
+        info = TweenInfo.new(0.3, Enum.EasingStyle.Quad)
+        props = {}
+        obj7 = obj3
+        if obj7 then
+            obj7 = Color3.fromRGB(255, 255, 255)
+        end
+        if not obj7 then
+            obj7 = Color3.fromRGB(40, 40, 45)
+        end
+        props.BackgroundColor3 = obj7
+        obj4(obj5, obj6, info, props):Play()
+        obj4 = TweenService
+        obj5 = obj4
+        obj4 = obj4.Create
+        obj6 = n
+        info = TweenInfo.new(0.3, Enum.EasingStyle.Quad)
+        props = {}
+        obj7 = obj3
+        if obj7 then
+            obj7 = UDim2.new(1, -22, 0.5, -10)
+        end
+        if not obj7 then
+            obj7 = UDim2.new(0, 2, 0.5, -10)
+        end
+        props.Position = obj7
+        obj7 = obj3
+        if obj7 then
+            obj7 = Color3.fromRGB(0, 0, 0)
+        end
+        if not obj7 then
+            obj7 = Color3.fromRGB(255, 255, 255)
+        end
+        props.BackgroundColor3 = obj7
+        obj4(obj5, obj6, info, props):Play()
+        callback(obj3)
+        return
+    end)
+    frame.MouseEnter:Connect(function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.3}):Play()
+        return
+    end)
+    frame.MouseLeave:Connect(function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.5}):Play()
+        return
+    end)
+    return frame
+end
+addSlider = function(parent, label, min, max, default, callback)
+    local frame, corner, label2, label3, obj, corner2, frame2, corner3, ratio
+    frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, 0, 0, 55)
+    frame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    frame.BorderSizePixel = 0
+    frame.BackgroundTransparency = 0.5
+    frame.ZIndex = 2
+    frame.Parent = parent
+    corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = frame
+    label2 = Instance.new("TextLabel")
+    label2.Size = UDim2.new(1, -70, 0, 22)
+    label2.Position = UDim2.new(0, 15, 0, 8)
+    label2.BackgroundTransparency = 1
+    label2.Text = label
+    label2.TextColor3 = Color3.fromRGB(220, 220, 220)
+    label2.TextSize = 13
+    label2.Font = Enum.Font.GothamMedium
+    label2.TextXAlignment = Enum.TextXAlignment.Left
+    label2.ZIndex = 2
+    label2.Parent = frame
+    label3 = Instance.new("TextLabel")
+    label3.Size = UDim2.new(0, 55, 0, 22)
+    label3.Position = UDim2.new(1, -65, 0, 8)
+    label3.BackgroundTransparency = 1
+    obj = tostring
+    obj = obj(default)
+    label3.Text = obj
+    label3.TextColor3 = Color3.fromRGB(255, 255, 255)
+    label3.TextSize = 13
+    label3.Font = Enum.Font.GothamBold
+    label3.TextXAlignment = Enum.TextXAlignment.Right
+    label3.ZIndex = 2
+    label3.Parent = frame
+    obj = Instance.new("Frame")
+    obj.Size = UDim2.new(1, -30, 0, 6)
+    obj.Position = UDim2.new(0, 15, 1, -18)
+    obj.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+    obj.BorderSizePixel = 0
+    obj.ZIndex = 2
+    obj.Parent = frame
+    corner2 = Instance.new("UICorner")
+    corner2.CornerRadius = UDim.new(1, 0)
+    corner2.Parent = obj
+    frame2 = Instance.new("Frame")
+    ratio = default - min
+    ratio = ratio / (max - min)
+    frame2.Size = UDim2.new(ratio, 0, 1, 0)
+    frame2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    frame2.BorderSizePixel = 0
+    frame2.ZIndex = 3
+    frame2.Parent = obj
+    corner3 = Instance.new("UICorner")
+    corner3.CornerRadius = UDim.new(1, 0)
+    corner3.Parent = frame2
+    ratio = false
+    obj.InputBegan:Connect(function(a0)
+        if not (a0.UserInputType ~= Enum.UserInputType.MouseButton1) then
+            ratio = true
+        end
+        return
+    end)
+    UserInputService:Connect(function(a0)
+        if not (a0.UserInputType ~= Enum.UserInputType.MouseButton1) then
+            ratio = false
+        end
+        return
+    end)
+    UserInputService:Connect(function(r1)
+        local clamped, floored
+        if ratio and not (r1.UserInputType ~= Enum.UserInputType.MouseMovement) then
+            clamped = math.clamp((UserInputService:GetMouseLocation().X - obj.X) / obj.X, 0, 1)
+            floored = math.floor(min + ((max - min) * clamped))
+            label3 = tostring(floored)
+            TweenService:Create(frame2, TweenInfo.new(0.1), {Size = UDim2.new(clamped, 0, 1, 0)}):Play()
+            callback(floored)
+        end
+        return
+    end)
+    frame.MouseEnter:Connect(function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.3}):Play()
+        return
+    end)
+    frame.MouseLeave:Connect(function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.5}):Play()
+        return
+    end)
+    return frame
+end
+addButton = function(parent, text, callback)
+    local button, corner
+    button = Instance.new("TextButton")
+    button.Size = UDim2.new(1, 0, 0, 40)
+    button.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    button.BorderSizePixel = 0
+    button.Text = text
+    button.TextColor3 = Color3.fromRGB(0, 0, 0)
+    button.TextSize = 14
+    button.Font = Enum.Font.GothamBold
+    button.BackgroundTransparency = 0.2
+    button.ZIndex = 2
+    button.Parent = parent
+    corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = button
+    button.MouseButton1Click:Connect(callback)
+    button.MouseEnter:Connect(function()
+        TweenService:Create(button, TweenInfo.new(0.2), {BackgroundTransparency = 0}):Play()
+        return
+    end)
+    button.MouseLeave:Connect(function()
+        TweenService:Create(button, TweenInfo.new(0.2), {BackgroundTransparency = 0.2}):Play()
+        return
+    end)
+    return button
+end
+r72 = function(r1)
+    if typeof(r1) == "EnumItem" then
+        if not (r1.EnumType ~= Enum.KeyCode) then
+            return r1.Name
+        end
+        if not (r1.EnumType ~= Enum.UserInputType) then
+            if not (r1 ~= Enum.UserInputType.MouseButton1) then
+                return "MB1"
+            end
+            if not (r1 ~= Enum.UserInputType.MouseButton2) then
+                return "MB2"
+            end
+            if not (r1 ~= Enum.UserInputType.MouseButton3) then
+                return "MB3"
+            end
+        end
+    end
+    return tostring(r1)
+end
+addKeybind = function(parent, label, default, callback)
+    local frame, corner, label2, obj, corner2, stroke, obj2, ratio
+    frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, 0, 0, 40)
+    frame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    frame.BorderSizePixel = 0
+    frame.BackgroundTransparency = 0.5
+    frame.ZIndex = 2
+    frame.Parent = parent
+    corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = frame
+    label2 = Instance.new("TextLabel")
+    label2.Size = UDim2.new(1, -130, 1, 0)
+    label2.Position = UDim2.new(0, 15, 0, 0)
+    label2.BackgroundTransparency = 1
+    label2.Text = label
+    label2.TextColor3 = Color3.fromRGB(220, 220, 220)
+    label2.TextSize = 13
+    label2.Font = Enum.Font.GothamMedium
+    label2.TextXAlignment = Enum.TextXAlignment.Left
+    label2.ZIndex = 2
+    label2.Parent = frame
+    obj = Instance.new("TextButton")
+    obj.Size = UDim2.new(0, 110, 0, 28)
+    obj.Position = UDim2.new(1, -120, 0.5, -14)
+    obj.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+    obj.BorderSizePixel = 0
+    obj.Text = r72(default)
+    obj.TextColor3 = Color3.fromRGB(255, 255, 255)
+    obj.TextSize = 12
+    obj.Font = Enum.Font.GothamBold
+    obj.ZIndex = 2
+    obj.Parent = frame
+    corner2 = Instance.new("UICorner")
+    corner2.CornerRadius = UDim.new(0, 8)
+    corner2.Parent = obj
+    stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(255, 255, 255)
+    stroke.Thickness = 1
+    stroke.Transparency = 0.8
+    stroke.Parent = obj
+    obj2 = default
+    ratio = false
+    obj.MouseButton1Click:Connect(function()
+        local obj3, tweenService
+        obj3 = ratio
+        if obj3 then
+            return
+        end
+        ratio = true
+        obj = "..."
+        obj3 = TweenService
+        tweenService = obj3
+        obj3 = obj3.Create
+        obj3 = obj3(tweenService, stroke, TweenInfo.new(0.2), {Transparency = 0.3})
+        tweenService = obj3
+        obj3 = obj3.Play
+        obj3(tweenService)
+        obj3 = nil
+        obj3 = UserInputService:Connect(function(input)
+            if not (input.UserInputType ~= Enum.UserInputType.Keyboard) then
+                obj2 = input.KeyCode
+                obj = r72(obj2)
+                callback(input.KeyCode)
+                ratio = false
+                TweenService:Create(stroke, TweenInfo.new(0.2), {Transparency = 0.8}):Play()
+                obj3:Disconnect()
+            else
+                obj2 = input.UserInputType
+                obj = r72(obj2)
+                callback(input.UserInputType)
+                ratio = false
+                TweenService:Create(stroke, TweenInfo.new(0.2), {Transparency = 0.8}):Play()
+                obj3:Disconnect()
+            end
+            return
+        end)
+        return
+    end)
+    frame.MouseEnter:Connect(function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.3}):Play()
+        return
+    end)
+    frame.MouseLeave:Connect(function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.5}):Play()
+        return
+    end)
+    return frame
+end
+addDropdown = function(parent, label, options, default, callback)
+    local frame, corner, label2, button, corner2, stroke, obj, corner3, stroke2, layout, obj2, obj3, fn, button2, n
+    frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, 0, 0, 40)
+    frame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    frame.BorderSizePixel = 0
+    frame.BackgroundTransparency = 0.5
+    frame.ZIndex = 2
+    frame.Parent = parent
+    corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = frame
+    label2 = Instance.new("TextLabel")
+    label2.Size = UDim2.new(1, -130, 1, 0)
+    label2.Position = UDim2.new(0, 15, 0, 0)
+    label2.BackgroundTransparency = 1
+    label2.Text = label
+    label2.TextColor3 = Color3.fromRGB(220, 220, 220)
+    label2.TextSize = 13
+    label2.Font = Enum.Font.GothamMedium
+    label2.TextXAlignment = Enum.TextXAlignment.Left
+    label2.ZIndex = 2
+    label2.Parent = frame
+    button = Instance.new("TextButton")
+    button.Size = UDim2.new(0, 110, 0, 28)
+    button.Position = UDim2.new(1, -120, 0.5, -14)
+    button.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+    button.BorderSizePixel = 0
+    button.Text = default
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.TextSize = 12
+    button.Font = Enum.Font.GothamBold
+    button.ZIndex = 2
+    button.Parent = frame
+    corner2 = Instance.new("UICorner")
+    corner2.CornerRadius = UDim.new(0, 8)
+    corner2.Parent = button
+    stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(255, 255, 255)
+    stroke.Thickness = 1
+    stroke.Transparency = 0.8
+    stroke.Parent = button
+    obj = Instance.new("Frame")
+    obj.Size = UDim2.new(0, 110, 0, #options * 30)
+    obj.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    obj.BorderSizePixel = 0
+    obj.Visible = false
+    obj.ZIndex = 1001
+    obj.Parent = r31
+    corner3 = Instance.new("UICorner")
+    corner3.CornerRadius = UDim.new(0, 8)
+    corner3.Parent = obj
+    stroke2 = Instance.new("UIStroke")
+    stroke2.Color = Color3.fromRGB(255, 255, 255)
+    stroke2.Thickness = 1
+    stroke2.Transparency = 0.8
+    stroke2.Parent = obj
+    layout = Instance.new("UIListLayout")
+    layout.SortOrder = Enum.SortOrder.LayoutOrder
+    fn = 0
+    layout.Padding = UDim.new(0, fn)
+    layout.Parent = obj
+    obj2, obj3, fn = ipairs(options)
+    while nil do
+        fn = nil
+        button2 = Instance.new("TextButton")
+        button2.Size = UDim2.new(1, 0, 0, 30)
+        button2.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+        n = fn == default
+        if n then
+            n = 0
+        end
+        if not n then
+            n = 1
+        end
+        button2.BackgroundTransparency = n
+        button2.BorderSizePixel = 0
+        button2.Text = fn
+        button2.TextColor3 = Color3.fromRGB(255, 255, 255)
+        button2.TextSize = 11
+        button2.Font = Enum.Font.GothamBold
+        button2.ZIndex = 1002
+        button2.Parent = obj
+        button2.MouseButton1Click:Connect(function()
+            local item
+            button = fn
+            callback(fn)
+            obj = false
+            while nil do
+                item = nil
+                if item:IsA("TextButton") then
+                    item.BackgroundTransparency = 1
+                    continue
+                end
+            end
+            button2 = 0
+            return
+        end)
+        button2.MouseEnter:Connect(function()
+            if button2 == 1 then
+                TweenService:Create(button2, TweenInfo.new(0.2), {BackgroundTransparency = 0.7}):Play()
+            end
+            return
+        end)
+        button2.MouseLeave:Connect(function()
+            if button ~= fn then
+                TweenService:Create(button2, TweenInfo.new(0.2), {BackgroundTransparency = 1}):Play()
+            end
+            return
+        end)
+    end
+    fn = function()
+        obj = not obj
+        if obj then
+            obj = UDim2.new(0, button.X, 0, button.Y + button.Y + 5)
+        end
+        return
+    end
+    button.MouseButton1Click:Connect(fn)
+    fn = function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.3}):Play()
+        return
+    end
+    frame.MouseEnter:Connect(fn)
+    fn = function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.5}):Play()
+        return
+    end
+    frame.MouseLeave:Connect(fn)
+    return frame
+end
+addMultiSelect = function(parent, label, options, a3)
+    local selected, frame, corner, label2, n, obj, corner2, stroke, obj2, corner3, stroke2, layout, fn, obj3, obj4, fn2, n2, n3, str
+    selected = a3
+    frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, 0, 0, 40)
+    frame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    frame.BorderSizePixel = 0
+    frame.BackgroundTransparency = 0.5
+    frame.ZIndex = 2
+    frame.Parent = parent
+    corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = frame
+    label2 = Instance.new("TextLabel")
+    label2.Size = UDim2.new(1, -130, 1, 0)
+    obj2 = 0
+    label2.Position = UDim2.new(0, 15, 0, obj2)
+    label2.BackgroundTransparency = 1
+    label2.Text = label
+    label2.TextColor3 = Color3.fromRGB(220, 220, 220)
+    label2.TextSize = 13
+    label2.Font = Enum.Font.GothamMedium
+    label2.TextXAlignment = Enum.TextXAlignment.Left
+    label2.ZIndex = 2
+    label2.Parent = frame
+    n = 0
+    obj = pairs
+    obj, corner2, stroke = obj(selected)
+    while nil do
+        if nil then
+            obj2 = n + 1
+            n = obj2
+            continue
+        end
+    end
+    obj = Instance.new("TextButton")
+    obj.Size = UDim2.new(0, 110, 0, 28)
+    obj.Position = UDim2.new(1, -120, 0.5, -14)
+    obj.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+    obj.BorderSizePixel = 0
+    obj.Text = n .. " Selected"
+    obj.TextColor3 = Color3.fromRGB(255, 255, 255)
+    obj.TextSize = 12
+    obj.Font = Enum.Font.GothamBold
+    obj.ZIndex = 2
+    obj.Parent = frame
+    corner2 = Instance.new("UICorner")
+    corner2.CornerRadius = UDim.new(0, 8)
+    corner2.Parent = obj
+    stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(255, 255, 255)
+    stroke.Thickness = 1
+    stroke.Transparency = 0.8
+    stroke.Parent = obj
+    obj2 = Instance.new("Frame")
+    obj2.Size = UDim2.new(0, 110, 0, #options * 30)
+    obj2.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    obj2.BorderSizePixel = 0
+    obj2.Visible = false
+    obj2.ZIndex = 1001
+    obj2.Parent = r31
+    corner3 = Instance.new("UICorner")
+    corner3.CornerRadius = UDim.new(0, 8)
+    corner3.Parent = obj2
+    stroke2 = Instance.new("UIStroke")
+    stroke2.Color = Color3.fromRGB(255, 255, 255)
+    stroke2.Thickness = 1
+    stroke2.Transparency = 0.8
+    stroke2.Parent = obj2
+    layout = Instance.new("UIListLayout")
+    layout.SortOrder = Enum.SortOrder.LayoutOrder
+    layout.Padding = UDim.new(0, 0)
+    layout.Parent = obj2
+    fn = function()
+        local n4
+        n4 = 0
+        while nil do
+            if nil then
+                n4 = n4 + 1
+                continue
+            end
+        end
+        obj = n4 .. " Selected"
+        return
+    end
+    obj3, obj4, fn2 = ipairs(options)
+    while nil do
+        fn2 = nil
+        n2 = Instance.new("TextButton")
+        n2.Size = UDim2.new(1, 0, 0, 30)
+        n2.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+        n3 = selected[fn2]
+        if n3 then
+            n3 = 0
+        end
+        if not n3 then
+            n3 = 1
+        end
+        n2.BackgroundTransparency = n3
+        n2.BorderSizePixel = 0
+        n2.Text = fn2
+        n2.TextColor3 = Color3.fromRGB(255, 255, 255)
+        n2.TextSize = 11
+        n2.Font = Enum.Font.GothamBold
+        n2.ZIndex = 1002
+        n2.Parent = obj2
+        n3 = Instance.new("TextLabel")
+        n3.Size = UDim2.new(0, 20, 0, 20)
+        n3.Position = UDim2.new(1, -25, 0.5, -10)
+        n3.BackgroundTransparency = 1
+        str = selected[fn2]
+        if str then
+            str = "\226\156\147"
+        end
+        if not str then
+            str = ""
+        end
+        n3.Text = str
+        n3.TextColor3 = Color3.fromRGB(0, 255, 0)
+        n3.TextSize = 16
+        n3.Font = Enum.Font.GothamBold
+        n3.ZIndex = 1003
+        n3.Parent = n2
+        n2.MouseButton1Click:Connect(function()
+            selected = not selected
+            if selected then
+                n2 = 0
+                n3 = "\226\156\147"
+            else
+                n2 = 1
+                n3 = ""
+            end
+            fn()
+            return
+        end)
+        n2.MouseEnter:Connect(function()
+            if not selected then
+                TweenService:Create(n2, TweenInfo.new(0.2), {BackgroundTransparency = 0.7}):Play()
+            end
+            return
+        end)
+        n2.MouseLeave:Connect(function()
+            if not selected then
+                TweenService:Create(n2, TweenInfo.new(0.2), {BackgroundTransparency = 1}):Play()
+            end
+            return
+        end)
+    end
+    fn2 = function()
+        obj2 = not obj2
+        if obj2 then
+            obj2 = UDim2.new(0, obj.X, 0, obj.Y + obj.Y + 5)
+        end
+        return
+    end
+    obj.MouseButton1Click:Connect(fn2)
+    fn2 = function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.3}):Play()
+        return
+    end
+    frame.MouseEnter:Connect(fn2)
+    fn2 = function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.5}):Play()
+        return
+    end
+    frame.MouseLeave:Connect(fn2)
+    return frame
+end
+addPartPicker = UserInputService.InputBegan
+addPlayerRow = addPartPicker
+addPartPicker.Connect(addPlayerRow, function(r1)
+    local obj, item, obj2, obj3
+    if not (r1.UserInputType ~= Enum.UserInputType.MouseButton1) then
+        obj = r1.Position
+        while nil do
+            item = nil
+            if item:IsA("Frame") then
+                if item.Visible then
+                    obj2 = item.AbsolutePosition
+                    obj3 = item.AbsoluteSize
+                    if obj.X >= obj2.X and (obj2.X + obj3.X >= obj.X and (obj.Y >= obj2.Y and not (obj2.Y + obj3.Y < obj.Y))) then
+                        continue
+                    end
+                    item.Visible = false
+                    continue
+                end
+                continue
+            end
+        end
+    end
+    return
+end)
+addPartPicker = function(parent, label, current)
+    local frame, corner, label2, frame2, corner2, obj, part, props, props2, fn, props3, obj2, props4, props5, props6, props7, props8, props9, props10, props11, props12
+    frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, 0, 0, 280)
+    frame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    frame.BorderSizePixel = 0
+    frame.BackgroundTransparency = 0.5
+    frame.ZIndex = 2
+    frame.Parent = parent
+    corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = frame
+    label2 = Instance.new("TextLabel")
+    label2.Size = UDim2.new(1, -20, 0, 30)
+    label2.Position = UDim2.new(0, 10, 0, 5)
+    label2.BackgroundTransparency = 1
+    label2.Text = label
+    label2.TextColor3 = Color3.fromRGB(220, 220, 220)
+    label2.TextSize = 13
+    label2.Font = Enum.Font.GothamBold
+    label2.TextXAlignment = Enum.TextXAlignment.Left
+    label2.ZIndex = 2
+    label2.Parent = frame
+    frame2 = Instance.new("Frame")
+    frame2.Size = UDim2.new(0, 120, 0, 200)
+    frame2.Position = UDim2.new(0.5, -60, 0, 50)
+    frame2.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+    frame2.BorderSizePixel = 0
+    frame2.ZIndex = 2
+    frame2.Parent = frame
+    corner2 = Instance.new("UICorner")
+    corner2.CornerRadius = UDim.new(0, 8)
+    corner2.Parent = frame2
+    part = {}
+    part.name = "Head"
+    part.pos = UDim2.new(0.5, -20, 0, 10)
+    part.size = UDim2.new(0, 40, 0, 40)
+    props = {}
+    props.name = "UpperTorso"
+    props.pos = UDim2.new(0.5, -25, 0, 55)
+    props.size = UDim2.new(0, 50, 0, 35)
+    props2 = {}
+    props2.name = "LowerTorso"
+    props2.pos = UDim2.new(0.5, -25, 0, 90)
+    props2.size = UDim2.new(0, 50, 0, 30)
+    fn = {}
+    fn.name = "LeftUpperArm"
+    fn.pos = UDim2.new(0, 5, 0, 55)
+    fn.size = UDim2.new(0, 15, 0, 25)
+    props3 = {}
+    props3.name = "RightUpperArm"
+    props3.pos = UDim2.new(1, -20, 0, 55)
+    props3.size = UDim2.new(0, 15, 0, 25)
+    obj2 = {}
+    obj2.name = "LeftLowerArm"
+    obj2.pos = UDim2.new(0, 5, 0, 80)
+    obj2.size = UDim2.new(0, 15, 0, 25)
+    props4 = {}
+    props4.name = "RightLowerArm"
+    props4.pos = UDim2.new(1, -20, 0, 80)
+    props4.size = UDim2.new(0, 15, 0, 25)
+    props5 = {}
+    props5.name = "LeftUpperLeg"
+    props5.pos = UDim2.new(0.5, -22, 0, 120)
+    props5.size = UDim2.new(0, 18, 0, 35)
+    props6 = {}
+    props6.name = "RightUpperLeg"
+    props6.pos = UDim2.new(0.5, 4, 0, 120)
+    props6.size = UDim2.new(0, 18, 0, 35)
+    props7 = {}
+    props7.name = "LeftLowerLeg"
+    props7.pos = UDim2.new(0.5, -22, 0, 155)
+    props7.size = UDim2.new(0, 18, 0, 35)
+    props8 = {}
+    props8.name = "RightLowerLeg"
+    props8.pos = UDim2.new(0.5, 4, 0, 155)
+    props8.size = UDim2.new(0, 18, 0, 35)
+    props9 = {}
+    props9.name = "LeftFoot"
+    props9.pos = UDim2.new(0.5, -22, 0, 190)
+    props9.size = UDim2.new(0, 18, 0, 8)
+    props10 = {}
+    props10.name = "RightFoot"
+    props10.pos = UDim2.new(0.5, 4, 0, 190)
+    props10.size = UDim2.new(0, 18, 0, 8)
+    props11 = {}
+    props11.name = "LeftHand"
+    props11.pos = UDim2.new(0, 5, 0, 105)
+    props11.size = UDim2.new(0, 15, 0, 10)
+    props12 = {}
+    props12.name = "RightHand"
+    props12.pos = UDim2.new(1, -20, 0, 105)
+    props12.size = UDim2.new(0, 15, 0, 10)
+    obj = {
+        part,
+        props,
+        props2,
+        fn,
+        props3,
+        obj2,
+        props4,
+        props5,
+        props6,
+        props7,
+        props8,
+        props9,
+        props10,
+        props11,
+        props12
+    }
+    part = Instance.new("TextLabel")
+    part.Size = UDim2.new(1, -20, 0, 20)
+    part.Position = UDim2.new(0, 10, 1, -25)
+    part.BackgroundTransparency = 1
+    part.Text = "Selected: " .. current
+    fn = 255
+    props3 = 255
+    part.TextColor3 = Color3.fromRGB(255, fn, props3)
+    part.TextSize = 12
+    part.Font = Enum.Font.GothamBold
+    part.TextXAlignment = Enum.TextXAlignment.Center
+    part.ZIndex = 2
+    part.Parent = frame
+    props, props2, fn = ipairs(obj)
+    while nil do
+        fn = nil
+        props3 = Instance.new("TextButton")
+        props3.Size = fn.size
+        props3.Position = fn.pos
+        obj2 = fn.name == Cfg.TargetPart
+        if obj2 then
+            obj2 = Color3.fromRGB(255, 255, 255)
+        end
+        if not obj2 then
+            obj2 = Color3.fromRGB(60, 60, 70)
+        end
+        props3.BackgroundColor3 = obj2
+        props3.BorderSizePixel = 0
+        props3.Text = ""
+        props3.ZIndex = 3
+        props3.Parent = frame2
+        obj2 = Instance.new("UICorner")
+        obj2.CornerRadius = UDim.new(0, 4)
+        obj2.Parent = props3
+        props3.MouseButton1Click:Connect(function()
+            local item
+            Cfg.TargetPart = fn
+            part = "Selected: " .. fn
+            while nil do
+                item = nil
+                if item:IsA("TextButton") then
+                    item.BackgroundColor3 = Color3.fromRGB(60, 60, 70)
+                    continue
+                end
+            end
+            props3 = Color3.fromRGB(255, 255, 255)
+            return
+        end)
+        props3.MouseEnter:Connect(function()
+            if Cfg.TargetPart ~= fn then
+                TweenService:Create(props3, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(80, 80, 90)}):Play()
+            end
+            return
+        end)
+        props3.MouseLeave:Connect(function()
+            if Cfg.TargetPart ~= fn then
+                TweenService:Create(props3, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(60, 60, 70)}):Play()
+            end
+            return
+        end)
+    end
+    fn = function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.3}):Play()
+        return
+    end
+    frame.MouseEnter:Connect(fn)
+    fn = function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.5}):Play()
+        return
+    end
+    frame.MouseLeave:Connect(fn)
+    return frame
+end
+addPlayerRow = function(parent, player)
+    local frame, corner, stroke, image, corner2, label, label2, obj, friendLabel, ratio, label3, corner3, button, obj2, n, obj3
+    frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, 0, 0, 75)
+    frame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    frame.BorderSizePixel = 0
+    frame.BackgroundTransparency = 0.5
+    frame.ZIndex = 2
+    frame.Parent = parent
+    corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = frame
+    stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(255, 255, 255)
+    stroke.Thickness = 1
+    stroke.Transparency = 0.85
+    stroke.Parent = frame
+    image = Instance.new("ImageLabel")
+    image.Size = UDim2.new(0, 55, 0, 55)
+    image.Position = UDim2.new(0, 12, 0.5, -27.5)
+    image.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+    image.BorderSizePixel = 0
+    image.Image = "https://www.roblox.com/headshot-thumbnail/image?userId=" .. player.UserId .. "&width=150&height=150&format=png"
+    image.ZIndex = 2
+    image.Parent = frame
+    corner2 = Instance.new("UICorner")
+    corner2.CornerRadius = UDim.new(0, 10)
+    corner2.Parent = image
+    label = Instance.new("TextLabel")
+    label.Size = UDim2.new(1, -250, 0, 20)
+    label.Position = UDim2.new(0, 75, 0, 10)
+    label.BackgroundTransparency = 1
+    label.Text = player.Name
+    label.TextColor3 = Color3.fromRGB(255, 255, 255)
+    label.TextSize = 14
+    label.Font = Enum.Font.GothamBold
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.ZIndex = 2
+    label.Parent = frame
+    label2 = Instance.new("TextLabel")
+    label2.Size = UDim2.new(1, -250, 0, 16)
+    label2.Position = UDim2.new(0, 75, 0, 30)
+    label2.BackgroundTransparency = 1
+    label2.Text = "@" .. player.DisplayName
+    label2.TextColor3 = Color3.fromRGB(180, 180, 180)
+    label2.TextSize = 12
+    label2.Font = Enum.Font.Gotham
+    label2.TextXAlignment = Enum.TextXAlignment.Left
+    label2.ZIndex = 2
+    label2.Parent = frame
+    friendLabel = "TextLabel"
+    obj = Instance.new(friendLabel)
+    friendLabel = UDim2.new(1, -250, 0, 16)
+    obj.Size = friendLabel
+    friendLabel = UDim2.new(0, 75, 0, 46)
+    obj.Position = friendLabel
+    obj.BackgroundTransparency = 1
+    friendLabel = player.UserId
+    friendLabel = "ID: " .. friendLabel
+    obj.Text = friendLabel
+    friendLabel = Color3.fromRGB(150, 150, 150)
+    obj.TextColor3 = friendLabel
+    obj.TextSize = 11
+    friendLabel = Enum.Font.Gotham
+    obj.Font = friendLabel
+    friendLabel = Enum.TextXAlignment.Left
+    obj.TextXAlignment = friendLabel
+    obj.ZIndex = 2
+    obj.Parent = frame
+    friendLabel = Instance.new("TextLabel")
+    friendLabel.Size = UDim2.new(0, 65, 0, 22)
+    friendLabel.Position = UDim2.new(1, -195, 0.5, -11)
+    friendLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    friendLabel.BorderSizePixel = 0
+    friendLabel.Text = "FRIEND"
+    friendLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
+    friendLabel.TextSize = 10
+    friendLabel.Font = Enum.Font.GothamBold
+    friendLabel.ZIndex = 2
+    ratio = r11
+    if not ratio then
+        ratio = false
+    end
+    friendLabel.Visible = ratio
+    friendLabel.Parent = frame
+    ratio = Instance.new("UICorner")
+    ratio.CornerRadius = UDim.new(0, 6)
+    ratio.Parent = friendLabel
+    label3 = Instance.new("TextLabel")
+    label3.Size = UDim2.new(0, 65, 0, 22)
+    label3.Position = UDim2.new(1, -120, 0.5, -11)
+    label3.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    label3.BorderSizePixel = 0
+    label3.Text = "ALIVE"
+    label3.TextColor3 = Color3.fromRGB(0, 0, 0)
+    label3.TextSize = 10
+    label3.Font = Enum.Font.GothamBold
+    label3.ZIndex = 2
+    label3.Parent = frame
+    corner3 = Instance.new("UICorner")
+    corner3.CornerRadius = UDim.new(0, 6)
+    corner3.Parent = label3
+    button = Instance.new("TextButton")
+    button.Size = UDim2.new(0, 45, 0, 22)
+    n = 1
+    button.Position = UDim2.new(n, -50, 0.5, -11)
+    obj2 = r11
+    if obj2 then
+        obj2 = Color3.fromRGB(255, 255, 255)
+    end
+    if not obj2 then
+        n = 40
+        obj2 = Color3.fromRGB(n, 40, 45)
+    end
+    button.BackgroundColor3 = obj2
+    button.BorderSizePixel = 0
+    button.Text = ""
+    button.ZIndex = 2
+    button.Parent = frame
+    obj2 = Instance.new("UICorner")
+    obj2.CornerRadius = UDim.new(1, 0)
+    obj2.Parent = button
+    n = Instance.new("Frame")
+    n.Size = UDim2.new(0, 18, 0, 18)
+    obj3 = r11
+    if obj3 then
+        obj3 = UDim2.new(1, -20, 0.5, -9)
+    end
+    if not obj3 then
+        obj3 = UDim2.new(0, 2, 0.5, -9)
+    end
+    n.Position = obj3
+    obj3 = r11
+    if obj3 then
+        obj3 = Color3.fromRGB(0, 0, 0)
+    end
+    if not obj3 then
+        obj3 = Color3.fromRGB(255, 255, 255)
+    end
+    n.BackgroundColor3 = obj3
+    n.BorderSizePixel = 0
+    n.ZIndex = 3
+    n.Parent = button
+    obj3 = Instance.new("UICorner")
+    obj3.CornerRadius = UDim.new(1, 0)
+    obj3.Parent = n
+    button.MouseButton1Click:Connect(function()
+        local obj4, tweenService, obj5, info, props, obj6
+        r11 = not r11
+        obj4 = TweenService
+        tweenService = obj4
+        obj4 = obj4.Create
+        obj5 = button
+        info = TweenInfo.new(0.3, Enum.EasingStyle.Quad)
+        props = {}
+        obj6 = r11
+        if obj6 then
+            obj6 = Color3.fromRGB(255, 255, 255)
+        end
+        if not obj6 then
+            obj6 = Color3.fromRGB(40, 40, 45)
+        end
+        props.BackgroundColor3 = obj6
+        obj4(tweenService, obj5, info, props):Play()
+        obj4 = TweenService
+        tweenService = obj4
+        obj4 = obj4.Create
+        obj5 = n
+        info = TweenInfo.new(0.3, Enum.EasingStyle.Quad)
+        props = {}
+        obj6 = r11
+        if obj6 then
+            obj6 = UDim2.new(1, -20, 0.5, -9)
+        end
+        if not obj6 then
+            obj6 = UDim2.new(0, 2, 0.5, -9)
+        end
+        props.Position = obj6
+        obj6 = r11
+        if obj6 then
+            obj6 = Color3.fromRGB(0, 0, 0)
+        end
+        if not obj6 then
+            obj6 = Color3.fromRGB(255, 255, 255)
+        end
+        props.BackgroundColor3 = obj6
+        obj4(tweenService, obj5, info, props):Play()
+        friendLabel.Visible = r11
+        return
+    end)
+    spawn(function()
+        local obj4
+        while frame do
+            if player then
+                obj4 = player:FindFirstChild("Humanoid")
+                if obj4 then
+                    if obj4.Health <= 0 then
+                        label3.Text = "DEAD"
+                        label3.TextColor3 = Color3.fromRGB(100, 100, 100)
+                    else
+                        label3.Text = "ALIVE"
+                        label3.TextColor3 = Color3.fromRGB(255, 255, 255)
+                    end
+                end
+            end
+            task.wait(0.5)
+        end
+        return
+    end)
+    frame.MouseEnter:Connect(function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.3}):Play()
+        TweenService:Create(stroke, TweenInfo.new(0.2), {Transparency = 0.6}):Play()
+        return
+    end)
+    frame.MouseLeave:Connect(function()
+        TweenService:Create(frame, TweenInfo.new(0.2), {BackgroundTransparency = 0.5}):Play()
+        TweenService:Create(stroke, TweenInfo.new(0.2), {Transparency = 0.85}):Play()
+        return
+    end)
+    return frame
+end
+mainTab, mainLeft, mainRight = makeTab("Main", "7733955740")
+moveTab, moveLeft, moveRight = makeTab("Movement", "7734053426")
+wlTab = makeTab
+wlTab, wlLeft, wlRight = wlTab("Whitelist", "7743878358")
+setTab, setLeft, setRight = makeTab("Settings", "7734053495")
+r90 = addSection
+r90(mainLeft, "Trigger Bot")
+r90 = addToggle
+r92 = "Enable Trigger Bot"
+r90(mainLeft, r92, false, function(a0)
+    Cfg.Enabled = a0
+    return
+end)
+r90 = addKeybind
+r92 = "Trigger Key"
+r90(mainLeft, r92, Enum.UserInputType.MouseButton2, function(a0)
+    Cfg.TriggerKey = a0
+    return
+end)
+r90 = addDropdown
+r92 = "Trigger Mode"
+r93 = {"hold", "toggle"}
+r95 = function(a0)
+    Cfg.TriggerMode = a0
+    return
+end
+r90(mainLeft, r92, r93, "hold", r95)
+r90 = addSection
+r90(mainRight, "Checks")
+r90 = addToggle
+r92 = "Knife Check"
+r90(mainRight, r92, true, function(a0)
+    Cfg.KnifeCheck = a0
+    return
+end)
+r90 = addToggle
+r92 = "Force Field Check"
+r90(mainRight, r92, true, function(a0)
+    Cfg.ForceFieldCheck = a0
+    return
+end)
+r90 = addSection
+r90(mainLeft, "Tool Check")
+r90 = addToggle
+r92 = "Enable Tool Check"
+r90(mainLeft, r92, false, function(a0)
+    Cfg.ToolCheckEnabled = a0
+    return
+end)
+r90 = addMultiSelect
+r90(mainLeft, "Allowed Weapons", {"Revolver", "DoubleBarrel", "Tactical"}, Cfg.AllowedWeapons)
+r90 = addSection
+r90(mainLeft, "Configuration")
+r90 = addSlider
+r92 = "Precision"
+r95 = 50
+r96 = function(a0)
+    Cfg.Precision = 110 - a0
+    return
+end
+r90(mainLeft, r92, 10, 100, r95, r96)
+r90 = addSlider
+r92 = "Trigger Delay (ms)"
+r95 = 1
+r96 = function(a0)
+    Cfg.TriggerDelay = a0 / 1000
+    return
+end
+r90(mainLeft, r92, 1, 100, r95, r96)
+r90 = addSlider
+r92 = "Max Distance"
+r95 = 500
+r96 = function(a0)
+    Cfg.MaxDistance = a0
+    return
+end
+r90(mainLeft, r92, 100, 2000, r95, r96)
+r90 = addSection
+r90(mainRight, "Magnetic Trigger")
+r90 = addToggle
+r92 = "Enable Magnetic"
+r90(mainRight, r92, false, function(r1)
+    Cfg.MagneticEnabled = r1
+    if not r1 then
+        r30.Visible = false
+    end
+    return
+end)
+r90 = addToggle
+r92 = "Show FOV Circle"
+r90(mainRight, r92, true, function(a0)
+    Cfg.ShowFOV = a0
+    return
+end)
+r90 = addSlider
+r92 = "FOV Radius"
+r95 = 100
+r96 = function(r1)
+    Cfg.FOVRadius = r1
+    r30.Radius = r1
+    return
+end
+r90(mainRight, r92, 50, 500, r95, r96)
+r90 = addSection
+r90(mainLeft, "Shoot Only Part")
+r90 = addToggle
+r92 = "Enable Shoot Only Part"
+r90(mainLeft, r92, false, function(a0)
+    Cfg.ShootOnlyPartEnabled = a0
+    return
+end)
+r90 = addPartPicker
+r90(mainLeft, "Select Body Part", Cfg.TargetPart)
+r90 = addSection
+r90(moveLeft, "WalkSpeed")
+r90 = addToggle
+r92 = "Enable WalkSpeed"
+r90(moveLeft, r92, false, function(a0)
+    Cfg.WalkSpeedEnabled = a0
+    return
+end)
+r90 = addKeybind
+r92 = "WalkSpeed Key"
+r90(moveLeft, r92, Enum.KeyCode.LeftShift, function(a0)
+    Cfg.WalkSpeedKey = a0
+    return
+end)
+r90 = addDropdown
+r92 = "WalkSpeed Mode"
+r93 = {"hold", "toggle"}
+r95 = function(a0)
+    Cfg.WalkSpeedMode = a0
+    return
+end
+r90(moveLeft, r92, r93, "hold", r95)
+r90 = addSlider
+r92 = "WalkSpeed Value"
+r95 = 16
+r96 = function(a0)
+    Cfg.WalkSpeedValue = a0
+    return
+end
+r90(moveLeft, r92, 16, 300, r95, r96)
+r90 = addSection
+r90(wlLeft, "Whitelist Settings")
+r90 = addToggle
+r92 = "Enable Whitelist"
+r90(wlLeft, r92, false, function(a0)
+    r12 = a0
+    return
+end)
+r90 = Instance.new("ScrollingFrame")
+r90.Size = UDim2.new(1, 0, 1, -95)
+r90.Position = UDim2.new(0, 0, 0, 85)
+r90.BackgroundTransparency = 1
+r90.BorderSizePixel = 0
+r90.ScrollBarThickness = 8
+r90.ScrollBarImageColor3 = Color3.fromRGB(255, 255, 255)
+r90.CanvasSize = UDim2.new(0, 0, 0, 0)
+r90.AutomaticCanvasSize = Enum.AutomaticSize.Y
+r90.ScrollBarImageTransparency = 0.5
+r90.ZIndex = 2
+r90.Parent = wlLeft
+r91 = Instance.new("UIListLayout")
+r91.SortOrder = Enum.SortOrder.LayoutOrder
+r91.Padding = UDim.new(0, 10)
+r91.Parent = r90
+r92 = function()
+    local item
+    while nil do
+        item = nil
+        if item:IsA("Frame") then
+            if item.Name:find("Player_") then
+                item:Destroy()
+                continue
+            end
+            continue
+        end
+    end
+    while nil do
+        item = nil
+        if item == LocalPlayer then
+            continue
+        end
+        addPlayerRow(r90, item).Name = "Player_" .. item.UserId
+    end
+    return
+end
+r96 = r92
+r93 = addButton(wlLeft, "Refresh Player List", r96)
+r95 = function()
+    while task.wait(1) do
+        if wlTab then
+            r92()
+            continue
+        end
+    end
+    return
+end
+spawn(r95)
+addSection(setLeft, "UI Settings")
+r95 = setLeft
+r96 = "Show Watermark"
+r97 = true
+r98 = function(r1)
+    Cfg.ShowWatermark = r1
+    if r1 then
+        r48 = true
+        TweenService:Create(r48, TweenInfo.new(0.3), {BackgroundTransparency = 0.3}):Play()
+        TweenService:Create(r50, TweenInfo.new(0.3), {Transparency = 0.7}):Play()
+        TweenService:Create(r52, TweenInfo.new(0.3), {TextTransparency = 0}):Play()
+    else
+        TweenService:Create(r48, TweenInfo.new(0.3), {BackgroundTransparency = 1}):Play()
+        TweenService:Create(r50, TweenInfo.new(0.3), {Transparency = 1}):Play()
+        TweenService:Create(r52, TweenInfo.new(0.3), {TextTransparency = 1}):Play()
+        task.wait(0.3)
+        r48 = false
+    end
+    return
+end
+addToggle(r95, r96, r97, r98)
+r95 = setLeft
+r96 = "Show Keybinds"
+r97 = true
+r98 = function(r1)
+    local entry
+    Cfg.ShowKeybinds = r1
+    if r1 then
+        r53 = true
+        TweenService:Create(r53, TweenInfo.new(0.3), {BackgroundTransparency = 0.3}):Play()
+        TweenService:Create(r55, TweenInfo.new(0.3), {Transparency = 0.7}):Play()
+        TweenService:Create(r57, TweenInfo.new(0.3), {TextTransparency = 0}):Play()
+        while nil do
+            entry = nil
+            if entry:IsA("TextLabel") then
+                TweenService:Create(entry, TweenInfo.new(0.3), {TextTransparency = 0}):Play()
+                continue
+            end
+        end
+    else
+        TweenService:Create(r53, TweenInfo.new(0.3), {BackgroundTransparency = 1}):Play()
+        TweenService:Create(r55, TweenInfo.new(0.3), {Transparency = 1}):Play()
+        TweenService:Create(r57, TweenInfo.new(0.3), {TextTransparency = 1}):Play()
+        while nil do
+            entry = nil
+            if entry:IsA("TextLabel") then
+                TweenService:Create(entry, TweenInfo.new(0.3), {TextTransparency = 1}):Play()
+                continue
+            end
+        end
+        task.wait(0.3)
+        r53 = false
+    end
+    return
+end
+addToggle(r95, r96, r97, r98)
+r95 = setLeft
+r96 = "Blur Background"
+r97 = true
+r98 = function(r1)
+    local n
+    Cfg.BlurEnabled = r1
+    if r32 then
+        n = r1
+        if n then
+            n = 15
+        end
+        if not n then
+            n = 0
+        end
+        r28 = n
+    end
+    return
+end
+addToggle(r95, r96, r97, r98)
+r95 = setLeft
+r96 = "Particles"
+r97 = true
+r98 = function(r1)
+    local obj
+    Cfg.ParticlesEnabled = r1
+    obj = r1
+    if obj then
+        obj = r32
+    end
+    r29 = obj
+    return
+end
+addToggle(r95, r96, r97, r98)
+r95 = setLeft
+r96 = "UI Opacity"
+r97 = 0
+r98 = 100
+r99 = 100
+r100 = function(a0)
+    Cfg.UIOpacity = a0 / 100
+    r32 = 1 - Cfg.UIOpacity
+    return
+end
+addSlider(r95, r96, r97, r98, r99, r100)
+addSection(setRight, "Menu Settings")
+r95 = setRight
+r96 = "Menu Key"
+r97 = Enum.KeyCode.Insert
+r98 = function(a0)
+    Cfg.MenuKey = a0
+    return
+end
+addKeybind(r95, r96, r97, r98)
+r95 = setLeft
+r96 = "Unload Script"
+r97 = function()
+    local item, info
+    info = TweenInfo.new(0.4)
+    TweenService:Create(r28, info, {Size = 0}):Play()
+    info = TweenInfo.new(0.4)
+    TweenService:Create(r32, info, {BackgroundTransparency = 1}):Play()
+    info = TweenInfo.new(0.4)
+    TweenService:Create(r34, info, {Transparency = 1}):Play()
+    TweenService:Create(r37, TweenInfo.new(0.4), {BackgroundTransparency = 1}):Play()
+    TweenService:Create(r39, TweenInfo.new(0.4), {BackgroundTransparency = 1}):Play()
+    TweenService:Create(r40, TweenInfo.new(0.4), {TextTransparency = 1}):Play()
+    TweenService:Create(r41, TweenInfo.new(0.4), {TextTransparency = 1}):Play()
+    TweenService:Create(r42, TweenInfo.new(0.4), {BackgroundTransparency = 1, TextTransparency = 1}):Play()
+    if Cfg.ShowWatermark then
+        TweenService:Create(r48, TweenInfo.new(0.4), {BackgroundTransparency = 1}):Play()
+        TweenService:Create(r50, TweenInfo.new(0.4), {Transparency = 1}):Play()
+        TweenService:Create(r52, TweenInfo.new(0.4), {TextTransparency = 1}):Play()
+    end
+    if Cfg.ShowKeybinds then
+        TweenService:Create(r53, TweenInfo.new(0.4), {BackgroundTransparency = 1}):Play()
+        TweenService:Create(r55, TweenInfo.new(0.4), {Transparency = 1}):Play()
+        TweenService:Create(r57, TweenInfo.new(0.4), {TextTransparency = 1}):Play()
+    end
+    while nil do
+        TweenService:Create((nil).button, TweenInfo.new(0.4), {BackgroundTransparency = 1, TextTransparency = 1}):Play()
+    end
+    while nil do
+        item = nil
+        if item:IsA("Frame") then
+            TweenService:Create(item, TweenInfo.new(0.4), {BackgroundTransparency = 1}):Play()
+            continue
+        end
+    end
+    task.wait(0.4)
+    r30:Remove()
+    r27:Destroy()
+    r28:Destroy()
+    return
+end
+addButton(r95, r96, r97)
+r61.Main.button.BackgroundTransparency = 0.7
+r61.Main.label.TextColor3 = Color3.fromRGB(255, 255, 255)
+r61.Main.icon.ImageColor3 = Color3.fromRGB(255, 255, 255)
+r61.Main.accent.Size = UDim2.new(0, 3, 0.7, 0)
+r61.Main.content.Visible = true
+r60 = "Main"
+r94 = Instance.new("UIListLayout")
+r94.SortOrder = Enum.SortOrder.LayoutOrder
+r94.Padding = UDim.new(0, 8)
+r94.Parent = r44
+TweenService:Create(r28, TweenInfo.new(0.6), {Size = 15}):Play()
+r99 = {}
+r100 = Cfg.UIOpacity
+r100 = 1 - r100
+r99.BackgroundTransparency = r100
+TweenService:Create(r32, TweenInfo.new(0.6), r99):Play()
+TweenService:Create(r34, TweenInfo.new(0.6), {Transparency = 0.7}):Play()
+TweenService:Create(r37, TweenInfo.new(0.6), {BackgroundTransparency = 0.3}):Play()
+TweenService:Create(r40, TweenInfo.new(0.6), {TextTransparency = 0}):Play()
+TweenService:Create(r41, TweenInfo.new(0.6), {TextTransparency = 0}):Play()
+TweenService:Create(r42, TweenInfo.new(0.6), {BackgroundTransparency = 0.3, TextTransparency = 0}):Play()
+r48.Visible = true
+TweenService:Create(r48, TweenInfo.new(0.6), {BackgroundTransparency = 0.3}):Play()
+TweenService:Create(r50, TweenInfo.new(0.6), {Transparency = 0.7}):Play()
+TweenService:Create(r52, TweenInfo.new(0.6), {TextTransparency = 0}):Play()
+r53.Visible = true
+TweenService:Create(r53, TweenInfo.new(0.6), {BackgroundTransparency = 0.3}):Play()
+TweenService:Create(r55, TweenInfo.new(0.6), {Transparency = 0.7}):Play()
+TweenService:Create(r57, TweenInfo.new(0.6), {TextTransparency = 0}):Play()
+r97 = r46
+TweenService:Create(r97, TweenInfo.new(0.6), {ScrollBarImageTransparency = 0.5}):Play()
+r95 = pairs
+r96 = r61
+r95, r96, r97 = r95(r96)
+while nil do
+    r96 = nil
+    r97 = nil
+    r100 = r97.button
+    r101 = TweenInfo.new(0.6)
+    r102 = {}
+    r103 = r97.button
+    r104 = r61.Main
+    r104 = r104.button
+    r103 = r103 == r104
+    if r103 then
+        r103 = 0.7
+    end
+    if not r103 then
+        r103 = 1
+    end
+    r102.BackgroundTransparency = r103
+    r102.TextTransparency = 1
+    TweenService:Create(r100, r101, r102):Play()
+    r100 = r97.label
+    TweenService:Create(r100, TweenInfo.new(0.6), {TextTransparency = 0}):Play()
+    r100 = r97.icon
+    r101 = TweenInfo.new(0.6)
+    r102 = {}
+    r102.ImageTransparency = 0
+    TweenService:Create(r100, r101, r102):Play()
+end
+r95 = r42.MouseButton1Click
+r96 = r95
+r95 = r95.Connect
+r97 = function()
+    local obj
+    r32 = not r32
+    obj = r32
+    if obj then
+        obj = Cfg.BlurEnabled
+        if obj then
+            obj = 15
+        end
+        if not obj then
+            obj = 0
+        end
+    end
+    if not obj then
+        obj = 0
+    end
+    r28 = obj
+    obj = Cfg.ParticlesEnabled
+    if obj then
+        obj = r32
+    end
+    r29 = obj
+    return
+end
+r95(r96, r97)
+r95 = r42.MouseEnter
+r96 = r95
+r95 = r95.Connect
+r97 = function()
+    TweenService:Create(r42, TweenInfo.new(0.2), {BackgroundTransparency = 0}):Play()
+    return
+end
+r95(r96, r97)
+r95 = r42.MouseLeave
+r96 = r95
+r95 = r95.Connect
+r97 = function()
+    TweenService:Create(r42, TweenInfo.new(0.2), {BackgroundTransparency = 0.3}):Play()
+    return
+end
+r95(r96, r97)
+r95 = false
+r96 = nil
+r97 = nil
+r98 = r37.InputBegan
+r99 = r98
+r98 = r98.Connect
+r100 = function(r1)
+    if r1.UserInputType == Enum.UserInputType.MouseButton1 then
+        r95 = true
+        r96 = r1.Position
+        r97 = r32
+    end
+    return
+end
+r98(r99, r100)
+r98 = UserInputService.InputChanged
+r99 = r98
+r98 = r98.Connect
+r100 = function(r1)
+    local obj
+    if r95 and not (r1.UserInputType ~= Enum.UserInputType.MouseMovement) then
+        obj = r1.Position - r96
+        r32 = UDim2.new(r97.X.Scale, r97.X.Offset + obj.X, r97.Y.Scale, r97.Y.Offset + obj.Y)
+    end
+    return
+end
+r98(r99, r100)
+r98 = UserInputService.InputEnded
+r99 = r98
+r98 = r98.Connect
+r100 = function(a0)
+    if not (a0.UserInputType ~= Enum.UserInputType.MouseButton1) then
+        r95 = false
+    end
+    return
+end
+r98(r99, r100)
+r98 = UserInputService.InputBegan
+r99 = r98
+r98 = r98.Connect
+r100 = function(a0)
+    local obj
+    if not (a0.KeyCode ~= Cfg.MenuKey) then
+        r32 = not r32
+        obj = r32
+        if obj then
+            obj = Cfg.BlurEnabled
+            if obj then
+                obj = 15
+            end
+            if not obj then
+                obj = 0
+            end
+        end
+        if not obj then
+            obj = 0
+        end
+        r28 = obj
+        obj = Cfg.ParticlesEnabled
+        if obj then
+            obj = r32
+        end
+        r29 = obj
+    end
+    return
+end
+r98(r99, r100)
+r98 = function()
+    local obj, obj2, obj3
+    if LocalPlayer then
+        obj = LocalPlayer:FindFirstChildOfClass("Tool")
+        if obj then
+            obj2 = obj.Name:lower()
+            obj3 = obj2:find("knife")
+            if not obj3 then
+                obj3 = obj2:find("blade")
+            end
+            if not obj3 then
+                obj3 = obj2:find("dagger")
+            end
+            return obj3
+        end
+        return false
+    end
+    return false
+end
+r99 = function()
+    local obj, obj2, ratio, item
+    if Cfg.ToolCheckEnabled then
+        if LocalPlayer then
+            obj = LocalPlayer:FindFirstChildOfClass("Tool")
+            if obj then
+                obj2 = obj.Name:lower()
+                ratio = false
+                while nil do
+                    item = nil
+                    if nil then
+                        ratio = true
+                        if item == "Revolver" and obj2:find("revolver") then
+                            return true
+                        end
+                        if item == "DoubleBarrel" then
+                            if obj2:find("double") then
+                                return true
+                            end
+                            if obj2:find("barrel") then
+                                return true
+                            end
+                        end
+                        if item == "Tactical" then
+                            if obj2:find("tactical") then
+                                return true
+                            end
+                            if obj2:find("tact") then
+                                return true
+                            end
+                            continue
+                        end
+                        continue
+                    end
+                end
+                return not ratio
+            end
+            return false
+        end
+        return false
+    end
+    return true
+end
+r100 = 0
+r101 = 16
+r102 = false
+r103 = false
+r104 = false
+r105 = false
+r106 = function(a0)
+    local obj
+    task.wait(0.1)
+    obj = a0:WaitForChild("Humanoid", 5)
+    if obj then
+        r101 = obj.WalkSpeed
+    end
+    return
+end
+r107 = LocalPlayer.Character
+if r107 then
+    r107 = r106
+    r108 = LocalPlayer.Character
+    r107(r108)
+end
+r107 = LocalPlayer.CharacterAdded
+r108 = r107
+r107 = r107.Connect
+r109 = function(a0)
+    r105 = false
+    r103 = false
+    r106(a0)
+    return
+end
+r107(r108, r109)
+r107 = function(r1, r2)
+    if typeof(r2) == "EnumItem" then
+        if r2.EnumType == Enum.KeyCode then
+            return r1.KeyCode == r2
+        end
+        if not (r2.EnumType ~= Enum.UserInputType) then
+            return r1.UserInputType == r2
+        end
+    end
+    return false
+end
+r108 = UserInputService.InputBegan
+r109 = r108
+r108 = r108.Connect
+r110 = function(r1)
+    if r107(r1, Cfg.TriggerKey) then
+        if Cfg.TriggerMode == "hold" then
+            r102 = true
+        elseif Cfg.TriggerMode == "toggle" then
+            r104 = not r104
+        end
+    end
+    if r107(r1, Cfg.WalkSpeedKey) then
+        if Cfg.WalkSpeedMode == "hold" then
+            r103 = true
+        elseif Cfg.WalkSpeedMode == "toggle" then
+            r105 = not r105
+        end
+    end
+    return
+end
+r108(r109, r110)
+r108 = UserInputService.InputEnded
+r109 = r108
+r108 = r108.Connect
+r110 = function(r1)
+    if r107(r1, Cfg.TriggerKey) and (Cfg.TriggerMode == "hold") then
+        r102 = false
+    end
+    if r107(r1, Cfg.WalkSpeedKey) and (Cfg.WalkSpeedMode == "hold") then
+        r103 = false
+    end
+    return
+end
+r108(r109, r110)
+r108 = RunService.RenderStepped
+r109 = r108
+r108 = r108.Connect
+r110 = function()
+    local active, obj, obj2, obj3, obj4, origin, rayParams, obj5
+    if Cfg.MagneticEnabled then
+        if Cfg.ShowFOV then
+            r30.Position = Vector2.new(Mouse.X, Mouse.Y + 36)
+            r30.Visible = true
+        else
+            r30.Visible = false
+        end
+    else
+        r30.Visible = false
+    end
+    if Cfg.Enabled then
+        active = Cfg.TriggerMode == "hold"
+        if active then
+            active = r102
+        end
+        if not active then
+            active = Cfg.TriggerMode == "toggle"
+            if active then
+                active = r104
+            end
+        end
+        if active then
+            if Cfg.KnifeCheck and r98() then
+                return
+            end
+            if r99() then
+                if not (tick() - r100 < Cfg.TriggerDelay) then
+                    obj = Mouse
+                    if obj and obj:FindFirstAncestorOfClass("Model") then
+                        obj2 = obj:FindFirstAncestorOfClass("Model")
+                        if obj2:FindFirstChild("HumanoidRootPart") then
+                            obj3 = obj2:FindFirstChild("Humanoid")
+                            if obj3 then
+                                obj4 = Players:GetPlayerFromCharacter(obj2)
+                                if obj4 and (obj4 ~= LocalPlayer) then
+                                    if r12 and r11 then
+                                        return
+                                    end
+                                    if Cfg.KOCheck then
+                                        if obj3.Health > 0 and not (obj3:GetState() ~= Enum.HumanoidStateType.Dead) then end
+                                        return
+                                    end
+                                    if Cfg.ForceFieldCheck and obj2:FindFirstChildOfClass("ForceField") then
+                                        return
+                                    end
+                                    if LocalPlayer and (LocalPlayer:FindFirstChild("HumanoidRootPart") and (Cfg.MaxDistance < (LocalPlayer.HumanoidRootPart.Position - obj2.HumanoidRootPart.Position).Magnitude)) then
+                                        return
+                                    end
+                                    if Cfg.ShootOnlyPartEnabled and (obj.Name ~= Cfg.TargetPart) then
+                                        return
+                                    end
+                                    if Cfg.WallCheck then
+                                        origin = Camera.Position
+                                        rayParams = RaycastParams.new()
+                                        rayParams.FilterDescendantsInstances = {LocalPlayer}
+                                        rayParams.FilterType = Enum.RaycastFilterType.Exclude
+                                        rayParams.IgnoreWater = true
+                                        obj5 = workspace:Raycast(origin, obj.Position - origin, rayParams)
+                                        if obj5 and not obj5.Instance:IsDescendantOf(obj2) then
+                                            return
+                                        end
+                                    end
+                                    mouse1click()
+                                    r100 = tick()
+                                end
+                                return
+                            end
+                            return
+                        end
+                    end
+                    return
+                end
+                return
+            end
+            return
+        end
+        return
+    end
+    return
+end
+r108(r109, r110)
+r108 = RunService.Heartbeat
+r109 = r108
+r108 = r108.Connect
+r110 = function()
+    local obj, obj2
+    if LocalPlayer then
+        obj = LocalPlayer:FindFirstChild("Humanoid")
+        if obj then
+            obj2 = Cfg.WalkSpeedMode == "hold"
+            if obj2 then
+                obj2 = r103
+            end
+            if not obj2 then
+                obj2 = Cfg.WalkSpeedMode == "toggle"
+                if obj2 then
+                    obj2 = r105
+                end
+            end
+            if Cfg.WalkSpeedEnabled then
+                if obj2 then
+                    obj.WalkSpeed = Cfg.WalkSpeedValue
+                else
+                    obj.WalkSpeed = r101
+                end
+            else
+                obj.WalkSpeed = r101
+            end
+            return
+        end
+        return
+    end
+    return
+end
+r108(r109, r110)
+r108 = tick
+r108 = r108()
+r109 = 0
+r110 = 60
+r111 = RunService.RenderStepped
+r112 = r111
+r111 = r111.Connect
+r111(r112, function()
+    r109 = r109 + 1
+    if 1 <= tick() - r108 then
+        r110 = r109
+        r108 = tick()
+        r109 = 0
+    end
+    if Cfg.ShowWatermark then
+        r52 = ("Trigger Bot | %s fps | %s ms"):format(math.floor(r110), math.floor(game:GetService("Stats").Network.ServerStatsItem["Data Ping"]:GetValue()))
+    end
+    return
+end)
+r111 = {}
+r112 = function()
+    local item, item2, label
+    if Cfg.ShowKeybinds then
+        while nil do
+            item2 = nil
+            if item2:IsA("TextLabel") then
+                item2:Destroy()
+                continue
+            end
+        end
+        while nil do
+            item = nil
+            if nil then
+                label = Instance.new("TextLabel")
+                label.Size = UDim2.new(1, 0, 0, 22)
+                label.BackgroundTransparency = 1
+                label.Text = item
+                label.TextColor3 = Color3.fromRGB(255, 255, 255)
+                label.TextSize = 12
+                label.Font = Enum.Font.GothamBold
+                label.TextXAlignment = Enum.TextXAlignment.Left
+                label.ZIndex = 5
+                label.Parent = r58
+                continue
+            end
+        end
+        r53 = UDim2.new(0, 220, 0, math.max(70, r59.Y + 50))
+        return
+    end
+    return
+end
+RunService.Heartbeat:Connect(function()
+    local obj, obj2
+    obj = Cfg.Enabled
+    if obj then
+        obj = Cfg.TriggerMode == "hold"
+        if obj then
+            obj = r102
+        end
+        if not obj then
+            obj = Cfg.TriggerMode == "toggle"
+            if obj then
+                obj = r104
+            end
+        end
+    end
+    obj2 = Cfg.WalkSpeedEnabled
+    if obj2 then
+        obj2 = Cfg.WalkSpeedMode == "hold"
+        if obj2 then
+            obj2 = r103
+        end
+        if not obj2 then
+            obj2 = Cfg.WalkSpeedMode == "toggle"
+            if obj2 then
+                obj2 = r105
+            end
+        end
+    end
+    if not (obj ~= r111) then
+        if obj2 ~= r111 then
+            r111 = obj
+            r111 = obj2
+            r112()
+        end
+    else
+        r111 = obj
+        r111 = obj2
+        r112()
+    end
+    return
+end)
+return
